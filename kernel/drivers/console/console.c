@@ -116,6 +116,16 @@ void console_command_handler(const char* command){
         
         dispatch_interrupt(int_nr);
 
+    } else if(strncmp(command, "time", 4) == 0){
+        struct rtc current_rtc_time;
+        get_rtc_time(&current_rtc_time);
+        terminal_write_string("Current time: ");
+        terminal_write_hex(current_rtc_time.hours);
+        terminal_put_char(':');
+        terminal_write_hex(current_rtc_time.minutes);
+        terminal_put_char(':');
+        terminal_write_hex(current_rtc_time.seconds);
+        terminal_put_char('\n');
     } else{
         terminal_write_string("Command ");
         terminal_write_string(command);

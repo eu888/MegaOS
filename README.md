@@ -52,6 +52,7 @@
             * LIGHT_GREY = 7&emsp;&emsp;&emsp;WHITE = 15
         * `clear`: clears the console scree.
         * `int <interrupt>`: triggers the interrupt if its available.
+        * `time`: prints out the CMOS RTC time.
 
 6. **Memory management**
 

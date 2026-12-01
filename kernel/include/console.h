@@ -5,6 +5,7 @@
 #include "vga.h"
 #include "io.h"
 #include "string.h"
+#include "rtc.h"
 
 #define MAX_CONSOLE_LEN 128
 
