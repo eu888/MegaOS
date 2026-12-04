@@ -70,44 +70,59 @@ void console_process_key(char key){
  * @brief The actual handler for commands. Contains the code to execute all the console/terminal commands.
  * @param command The line which the command and it`s params are.
  */
-void console_command_handler(const char* command){
-    if(strncmp(command, "echo", 4) == 0){
-        terminal_write_string(command+5);
+void console_command_handler(const char* input){
+    char buffer[MAX_CONSOLE_LEN];
+    strncpy(buffer, input, MAX_CONSOLE_LEN - 1);
+    buffer[MAX_CONSOLE_LEN - 1] = '\0';
+
+    char *args = strchr(buffer, ' ');
+
+    if (args){
+        *args++ = '\0';
+
+        while (*args == ' ') args++;
+    }
+
+    char *command = buffer;
+
+    if(strcmp(command, "echo") == 0){
+        if(args) terminal_write_string(args);
         terminal_put_char('\n');
     } else if(strcmp(command, "clear") == 0){
         console_clear();
-    } else if(strncmp(command, "color", 5) == 0){
-        if(command_length <= 5){
+    } else if(strcmp(command, "color") == 0){
+        if(!args){
             set_color_info();
             return;
         }
-        command+=6;
+
         uint8_t bg = 0;
         uint8_t fg = 0;
-        while(*command != ' '){
-            bg = bg * 10 + (*command - '0');
-            command++;
+        while(*args != ' '){
+            bg = bg * 10 + (*args - '0');
+            args++;
         }
-        command++;
-        while(*command != '\n' && *command != '\0'){
-            fg = fg * 10 + (*command - '0');
-            command++;
+        args++;
+        while(*args != '\n' && *args != '\0'){
+            fg = fg * 10 + (*args - '0');
+            args++;
         }
         if((bg > 15) || (fg > 15)){
             set_color_info();
             return;
         }
         terminal_color = fg | bg << 4;
-    } else if (strncmp(command, "int", 3) == 0){
-        if(command_length <= 4){
+    } else if (strcmp(command, "int") == 0){
+        if(!args){
             terminal_write_string("Use: int <number>.\n");
             return;
         }
-        command+=4;
+   
+        args+=4;
         uint8_t int_nr = 0;
-        while(*command != '\n' && *command != '\0'){
-            int_nr = int_nr * 10 + (*command - '0');
-            command++;
+        while(*args != '\n' && *args != '\0'){
+            int_nr = int_nr * 10 + (*args - '0');
+            args++;
         }
         if(int_nr > 255){
             terminal_write_string("Invalid interrupt number. Must be between 0 and 255.\n");
@@ -116,11 +131,27 @@ void console_command_handler(const char* command){
         
         dispatch_interrupt(int_nr);
 
-    } else if(strncmp(command, "time", 4) == 0){
+    } else if(strcmp(command, "time") == 0){
+        uint8_t timezone = 0;
+
+        if(args){
+            if(strncmp(args, "-h", 2) == 0){
+                terminal_write_string("Uses case: time <-h> <-z [timezone].\n");
+                return;
+            } else if(strncmp(args, "-z", 2) == 0){
+                args+=2;
+                while(*args == ' ') args++;
+                while(*args != '\n' && *args != '\0'){
+                    timezone = timezone * 10 + (*args - '0');
+                    args++;
+                }
+            }
+        }
+
         struct rtc current_rtc_time;
         get_rtc_time(&current_rtc_time);
         terminal_write_string("Current time: ");
-        terminal_write_hex(current_rtc_time.hours);
+        terminal_write_hex((current_rtc_time.hours+timezone));
         terminal_put_char(':');
         terminal_write_hex(current_rtc_time.minutes);
         terminal_put_char(':');

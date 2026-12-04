@@ -78,3 +78,26 @@ void *memcpy(void *dest, const void *src, size_t n) {
    
     return dest;
 }
+
+char *strncpy(char *s1, char *s2, size_t index){
+    size_t size = strlen(s2);
+
+    if (size > index) size = index;
+
+    memcpy(s1, s2, size);
+
+    if (size < index) memset(s1 + size, '\0', index - size);    
+
+    return s1;
+}
+
+char *strchr(const char *str, int character){
+    while (*str != '\0'){
+        if (*str == (char)character) return (char *)str;
+        str++;
+    }
+
+    if (character == '\0') return (char *)str;
+
+    return NULL;
+}
