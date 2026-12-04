@@ -6,6 +6,7 @@ For now it is in beta:
 
 | Version | Supported          |
 | ------- | ------------------ |
+| 0.8.0   | :white_check_mark: |
 | 0.7.1   | :white_check_mark: |
 | 0.7.0   | :white_check_mark: |
 | 0.6.1   | :white_check_mark: |
