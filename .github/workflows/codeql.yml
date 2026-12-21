@@ -28,7 +28,7 @@ jobs:
             build-mode: none
           - language: c-cpp
             build-mode: none
-            queries: security-extended,precision-high
+            queries: security-extended
 
     steps:
       - name: Checkout repository
