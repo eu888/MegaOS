@@ -10,3 +10,5 @@
 .vscode/
 .vs/
 *.log
+write
+*.pub
