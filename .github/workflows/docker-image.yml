@@ -31,8 +31,17 @@ jobs:
           docker cp "$cid:/env/kernel/dist/x86_64/kernel.iso" kernel/dist/x86_64/kernel.iso
           ls -lh kernel/dist/x86_64/kernel.iso
 
-      - name: Upload build ISO file
+      - name: Upload build ISO file (GitHub)
+        if: github.server_url == 'https://github.com'
         uses: actions/upload-artifact@v4
+        with:
+          name: MegaOS-Build
+          path: kernel/dist/x86_64/kernel.iso
+          retention-days: 7
+
+      - name: Upload build ISO file (Gitea)
+        if: github.server_url != 'https://github.com'
+        uses: christopherhx/gitea-upload-artifact@v4
         with:
           name: MegaOS-Build
           path: kernel/dist/x86_64/kernel.iso
