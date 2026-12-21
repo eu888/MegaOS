@@ -19,7 +19,12 @@ jobs:
           run: docker build . --file buildenv/Dockerfile --tag buildenv
 
         - name: Run container and build binaries
-          run: docker run --rm -v ${{ github.workspace }}:/env buildenv make -C kernel build-x86_64
+          run: |
+            docker run --rm \
+            -v "$(pwd):/env" \
+            -w /env \
+            buildenv \
+            make -C kernel build-x86_64
 
         - name: Upload build ISO file
           uses: actions/upload-artifact@v4
