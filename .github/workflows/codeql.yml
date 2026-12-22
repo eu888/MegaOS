@@ -63,6 +63,8 @@ jobs:
     name: Static Check (Gitea)
     if: github.server_url != 'https://github.com'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
