@@ -12,14 +12,11 @@ on:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    
+    if: github.server_url == 'https://github.com'
     runs-on: ${{ (matrix.language == 'swift' && 'macos-latest') || 'ubuntu-latest' }}
     permissions:
-      
       security-events: write
-
       packages: read
-
       actions: read
       contents: read
 
@@ -27,30 +24,58 @@ jobs:
       fail-fast: false
       matrix:
         include:
-        - language: actions
-          build-mode: none
-        - language: c-cpp
-          build-mode: none
-          queries: security-extended,precision-high 
+          - language: actions
+            build-mode: none
+          - language: c-cpp
+            build-mode: none
+            queries: security-extended
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-      
-    - name: Initialize CodeQL
-      uses: github/codeql-action/init@v4
-      with:
-        languages: ${{ matrix.language }}
-        build-mode: ${{ matrix.build-mode }} 
-        
-    - name: Run manual build steps
-      if: matrix.build-mode == 'manual'
-      shell: bash
-      run: docker build . --file buildenv/Dockerfile --tag megaos-env && docker run --rm -v ${{ github.workspace }}:/root/env megaos-env make build-x86_64
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@v4
-      with:
-        upload: true
-        cleanup-level: 'aggressive'
-        category: "/language:${{matrix.language}}"
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: ${{ matrix.queries }}
+
+      - name: Run manual build steps
+        if: matrix.build-mode == 'manual'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build -f buildenv/Dockerfile -t megaos-env .
+          cid=$(docker create -w /env megaos-env make -C kernel build-x86_64)
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          docker cp . "$cid:/env"
+          docker start -a "$cid"
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          upload: true
+          cleanup-level: 'aggressive'
+          category: "/language:${{ matrix.language }}"
+
+  gitea-static-check:
+    name: Static Check (Gitea)
+    if: github.server_url != 'https://github.com'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build environment image
+        run: docker build -f buildenv/Dockerfile -t megaos-env .
+
+      - name: Run portable C/ASM lint in container
+        run: |
+          set -euo pipefail
+          cid=$(docker create -w /env megaos-env sh -c 'command -v cppcheck >/dev/null 2>&1 && cppcheck --error-exitcode=1 --inline-suppr kernel || echo "cppcheck not in buildenv; skipping"')
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          docker cp . "$cid:/env"
+          docker start -a "$cid"

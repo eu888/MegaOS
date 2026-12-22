@@ -1,28 +1,51 @@
 name: Build Docker Image and compile binaries CI
 
 on:
-    push:
-        branches: [main, 'release/**']
-        tags: ['v*']
-    pull_request:
-        branches: [main]
+  push:
+    branches: [main, 'release/**']
+    tags: ['v*']
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-        steps:
-        - uses: actions/checkout@v4
+    steps:
+      - uses: actions/checkout@v4
 
-        - name: Build the Docker Image
-          run: docker build . --file buildenv/Dockerfile --tag buildenv
+      - name: Build the Docker Image
+        run: docker build -f buildenv/Dockerfile -t buildenv .
 
-        - name: Run container and build binaries
-          run: docker run --rm -v ${{ github.workspace }}:/env buildenv make -C kernel build-x86_64
+      - name: Run container and build binaries
+        run: |
+          set -euo pipefail
+          cid=$(docker create -w /env buildenv make -C kernel build-x86_64)
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
 
-        - name: Upload build ISO file
-          uses: actions/upload-artifact@v4
-          with:
-            name: MegaOS-Build
-            path: kernel/dist/x86_64/kernel.iso
-            retention-days: 7
+          docker cp . "$cid:/env"
+          docker start -a "$cid"
+
+          mkdir -p kernel/dist/x86_64
+          docker cp "$cid:/env/kernel/dist/x86_64/kernel.iso" kernel/dist/x86_64/kernel.iso
+          ls -lh kernel/dist/x86_64/kernel.iso
+
+      - name: Upload build ISO file (GitHub)
+        if: github.server_url == 'https://github.com'
+        uses: actions/upload-artifact@v4
+        with:
+          name: MegaOS-Build
+          path: kernel/dist/x86_64/kernel.iso
+          retention-days: 7
+
+      - name: Upload build ISO file (Gitea)
+        if: github.server_url != 'https://github.com'
+        uses: christopherhx/gitea-upload-artifact@v4
+        with:
+          name: MegaOS-Build
+          path: kernel/dist/x86_64/kernel.iso
+          retention-days: 7
