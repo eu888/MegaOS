@@ -1,3 +1,5 @@
+; SPDX-License-Identifier: BSD-3-Clause
+
 bits 32
 
 %define ALIGN 1<<0

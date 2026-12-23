@@ -1,41 +1,51 @@
-# Contributing Guidelines
+# Contributing to MegaOS
 
-Thank you for your interest in contributing to MegaOS! We appreciate your help in making our project better. Please take a moment to review the following guidelines before submitting your contributions.
+Thank you for your interest in contributing to **MegaOS**, a bare-metal x86-64 kernel. Please review these guidelines before submitting patches or pull requests.
 
 ## Code of Conduct
 
-We expect all contributors to adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). Please make sure to read and understand it before participating in our project.
+All contributors are expected to follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Developer Certificate of Origin (DCO)
+
+Every commit must include a `Signed-off-by` trailer certifying that you have the right to submit the contribution under [DCO](DCO) and the project's [LICENSE](LICENSE) (`BSD-3-Clause`):
+
+> `Signed-off-by: Your Name <your.email@example.com>`
+
+Use `git commit -s` to append it automatically. Commits without a valid `Signed-off-by` line will not be merged.
+
+## Workflow & Release Cadence
+
+MegaOS follows a Linux-inspired release cycle:
+
+- **Merge Window (2 weeks):** New features, drivers, and refactoring land on `main` (or are staged via `for-next` / subsystem branches).
+- **Release Candidates (`-rc1`, `-rc2`, ...):** Feature freeze. Only bug fixes and regression patches are accepted until a stable tag is cut.
+- **Subsystem Ownership:** See [MAINTAINERS](MAINTAINERS) for subsystem paths and contacts.
 
 ## Getting Started
 
-To get started with contributing to MegaOS, follow these steps:
+1. Fork or clone the repository (`http://92.6.127.8:3000/eu888/MegaOS.git` or `https://github.com/eu888/MegaOS.git`).
+2. Create a focused branch from the target base branch.
+3. Split changes into small, atomic commits so every commit builds cleanly and preserves `git bisect`.
+4. Test your changes (compiler warnings, linker/boot checks, and emulator/hardware runs) before submitting.
+5. Sign off your commits (`git commit -s`) with clear subsystem-prefixed messages.
+6. Push your branch and open a pull request using [pull_request_template.md](pull_request_template.md).
 
-1. Fork the repository.
-2. Clone the forked repository to your local machine.
-3. Create a new branch for your changes.
-4. Make your desired changes and improvements.
-5. Test your changes to ensure they work as expected.
-6. Commit your changes with a clear and descriptive message.
-7. Push your changes to your forked repository.
-8. Submit a pull request to the main repository.
+## Patch & Commit Guidelines
 
-All this can be found in the [Pull Request Template](pull_request_template.md)
+- Match existing C, Assembly, Makefile, and linker-script style; include `SPDX-License-Identifier: BSD-3-Clause` on new source files.
+- Keep commits scoped to one logical change; avoid mixing unrelated cleanups or untracked build artifacts.
+- For regression fixes during an `-rc` cycle or backports, include a `Fixes:` trailer:
+  > `Fixes: <12-char-commit-hash> ("original commit subject")`
+- Preserve review trailers when applicable: `Reviewed-by:`, `Acked-by:`, and `Tested-by:`.
+- Avoid unnecessary dependencies and ensure all contributions are compatible with `BSD-3-Clause`.
+- Be respectful and constructive in reviews.
 
-## Contribution Guidelines
+## Issue Reporting & Security
 
-- Follow the existing code style and conventions.
-- Write clear and concise commit messages.
-- Include relevant documentation and tests with your changes.
-- Be respectful and considerate towards other contributors.
-- Avoid introducing unnecessary dependencies.
-- Ensure your code is free from any licensing restrictions.
-
-## Issue Reporting
-
-If you encounter any issues or have suggestions for improvements, please open an issue on our [issue tracker](https://github.com/MegaOS/issue-tracker). Provide a clear and detailed description of the problem or suggestion, along with any relevant information or steps to reproduce the issue.
+- Report bugs, regressions, or feature requests through the repository's Issues tab (on Gitea or GitHub) with reproduction steps, target config, and logs.
+- For vulnerabilities or embargoed disclosures, follow [SECURITY.md](SECURITY.md).
 
 ## Contact
 
-If you have any questions or need further assistance, feel free to reach out to our team at [andrianbaciu146@gmail.com](mailto:andrianbaciu146@gmail.com).
-
-We appreciate your contributions and look forward to working with you!
+For maintainer questions or patch coordination, contact **Albu Victor-Marian** at [albu.victor.m@gmail.com](mailto:albu.victor.m@gmail.com).

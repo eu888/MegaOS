@@ -1,3 +1,5 @@
+; SPDX-License-Identifier: BSD-3-Clause
+
 global jump_usermode
 
 jump_usermode:

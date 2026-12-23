@@ -1,3 +1,5 @@
+; SPDX-License-Identifier: BSD-3-Clause
+
 global flush_tss
 
 flush_tss:

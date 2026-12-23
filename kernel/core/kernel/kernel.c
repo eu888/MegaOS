@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+
 #include "vga.h"
 #include "interrupts.h"
 #include "heap.h"

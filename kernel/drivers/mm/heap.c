@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+
 #include "heap.h"
 
 static uintptr_t heap_base = HEAP_START;

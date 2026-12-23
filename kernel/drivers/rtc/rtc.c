@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+
 #include "rtc.h"
 
 uint8_t century_register = 0x00;

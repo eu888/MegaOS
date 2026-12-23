@@ -1,3 +1,5 @@
+; SPDX-License-Identifier: BSD-3-Clause
+
 global irq_stub
 global keyboard_stub
 global exception_stub_0
