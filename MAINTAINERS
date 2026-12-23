@@ -1,0 +1,49 @@
+# List of maintainers and how to submit kernel changes
+====================================================
+
+Please follow the guidelines in CONTRIBUTING.md before submitting patches.
+Include a valid Signed-off-by trailer in every commit as defined by the
+Developer Certificate of Origin (DCO).
+
+M: Mail patches to: Albu Victor-Marian <albu.victor@gmail.com>
+
+S: Status, one of the following:
+   Supported:   Someone is actually paid to look after this.
+   Maintained:  Someone actually looks after it.
+   Odd Fixes:   It has a maintainer but they don't have time to do
+                much other than throw the odd patch in until
+                someone else takes over.
+   Orphan:      No current maintainer [but maybe you could take the
+                role as you write your new code].
+T: SCM tree type and location.
+F: Files and directories wildcard patterns.
+
+THE REST (CATCH-ALL)
+M: Albu Victor-Marian <albu.victor@gmail.com>
+S: Maintained
+T: git http://92.6.127.8:3000/eu888/MegaOS.git
+F: *
+
+KERNEL CORE (x86-64 / GRUB MULTIBOOT)
+M: Albu Victor-Marian <albu.victor@gmail.com>
+S: Maintained
+F: kernel/
+F: *.ld
+
+BUILD & TOOLCHAIN ENVIRONMENT
+M: Albu Victor-Marian <albu.victor@gmail.com>
+S: Maintained
+F: buildenv/
+F: Makefile
+F: Dockerfile
+F: .github/
+
+DOCUMENTATION & GOVERNANCE
+M: Albu Victor-Marian <albu.victor@gmail.com>
+S: Maintained
+F: README.md
+F: CONTRIBUTING.md
+F: CODE_OF_CONDUCT.md
+F: SECURITY.md
+F: DCO
+F: MAINTAINERS
