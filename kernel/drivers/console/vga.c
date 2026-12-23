@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+
 #include "vga.h"
 
 size_t terminal_row, terminal_column;

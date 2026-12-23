@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+
 #include "console.h"
 
 volatile uint16_t* video_memory = (uint16_t*)VGA_MEMORY;

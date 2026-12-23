@@ -1,3 +1,5 @@
+; SPDX-License-Identifier: BSD-3-Clause
+
 bits 16
 
 bits 32

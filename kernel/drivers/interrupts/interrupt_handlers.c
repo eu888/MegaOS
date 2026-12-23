@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+
 #include "interrupts.h"
 
 /** @brief An array of pointers to the interrupt handler functions. */
