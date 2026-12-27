@@ -136,6 +136,15 @@ syscall_stub:
     mov ds, ax
     mov es, ax
 
+    mov r8, rax
+    mov r9, rdi
+    mov r10, rsi
+    mov r11, rdx
+    mov rdi, r8
+    mov rsi, r9
+    mov rdx, r10
+    mov rcx, r11
+
     call syscall_dispatch
 
     mov rsp, rbx
@@ -157,6 +166,7 @@ syscall_stub:
     pop rbx
     pop rdx
     pop rcx
+    mov [rsp], rax
     pop rax
     pop rbp
 

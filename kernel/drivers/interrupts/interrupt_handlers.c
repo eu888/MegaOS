@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: BSD-3-Clause */
 
 #include "interrupts.h"
+#include "syscall.h"
 
 /** @brief An array of pointers to the interrupt handler functions. */
 void (*interrupt_handlers[IDT_ENTRIES])();
@@ -105,8 +106,7 @@ void exception_handler(uint8_t vector, uint64_t error_code){
 uint64_t syscall_dispatch(uint64_t number, uint64_t arg1, uint64_t arg2, uint64_t arg3) {
     switch (number) {
     case SYS_WRITE:
-        syscall_write((const char *)arg1, arg2);
-        return 0;
+        return syscall_write((const char *)arg1, arg2);
     case SYS_EXIT:
         return syscall_exit();
     case SYS_YIELD:
@@ -114,4 +114,26 @@ uint64_t syscall_dispatch(uint64_t number, uint64_t arg1, uint64_t arg2, uint64_
     default:
         return (uint64_t)-1;
     }
+}
+
+uint64_t syscall_write(const char *data, uint64_t size) {
+    if (data == NULL) {
+        return (uint64_t)-1;
+    }
+
+    terminal_write(data, (size_t)size);
+    return size;
+}
+
+uint64_t syscall_exit(void) {
+    __asm__ volatile("cli");
+    for (;;) {
+        __asm__ volatile("hlt");
+    }
+}
+
+uint64_t syscall_yield(void) {
+    __asm__ volatile("sti");
+    __asm__ volatile("hlt");
+    return 0;
 }
