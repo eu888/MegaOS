@@ -7,6 +7,7 @@ extern void keyboard_interrupt_handler();
 extern void (*interrupt_handlers[IDT_ENTRIES])();
 extern void irq_stub();
 extern void keyboard_stub();
+extern void syscall_stub();
 extern void exception_stub_0();
 extern void exception_stub_8();
 extern void exception_stub_13();
@@ -130,6 +131,8 @@ void interrupt_setup() {
 
     set_idt_gate(0x21, (uint64_t)keyboard_stub);
     interrupt_handlers[0x21] = keyboard_interrupt_handler;
+
+    set_idt_gate(0x80, (uint64_t)syscall_stub);
 
     pit_init();
     

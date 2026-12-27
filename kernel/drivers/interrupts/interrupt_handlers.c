@@ -101,3 +101,17 @@ void exception_handler(uint8_t vector, uint64_t error_code){
     // __asm__ volatile("cli");
     // __asm__ volatile("hlt");
 }
+
+uint64_t syscall_dispatch(uint64_t number, uint64_t arg1, uint64_t arg2, uint64_t arg3) {
+    switch (number) {
+    case SYS_WRITE:
+        syscall_write((const char *)arg1, arg2);
+        return 0;
+    case SYS_EXIT:
+        return syscall_exit();
+    case SYS_YIELD:
+        return syscall_yield();
+    default:
+        return (uint64_t)-1;
+    }
+}
