@@ -36,7 +36,7 @@
 5. **Shell**
    - Boot command console with `echo`, `color`, `clear`, `int`, and `time`:
      - `echo <text>`: Prints the text after the command.
-     - `color <background> <foreground>`: Changes background and foreground colors (0-15):
+     - `color <background> <foreground>`: Changes background and foreground colors (0–15):
        - `BLACK = 0`&emsp;&emsp;&emsp;`DARK_GREY = 8`
        - `BLUE = 1`&emsp;&emsp;&emsp;`LIGHT_BLUE = 9`
        - `GREEN = 2`&emsp;&emsp;&emsp;`LIGHT_GREEN = 10`
@@ -55,13 +55,17 @@
 
 ## Installation and Build
 
-1. Clone the repository (GitHub mirror or self-hosted Gitea):
+1. Clone the repository (GitHub or self-hosted Gitea mirror):
 
    ```bash
    git clone [https://github.com/eu888/MegaOS.git](https://github.com/eu888/MegaOS.git)
    ```
 
-   *(Self-hosted Gitea mirror: `http://92.6.127.8:3000/eu888/MegaOS.git`)*
+   or
+
+   ```bash
+   git clone [https://git.devteamzero.is-a.dev/eu888/MegaOS.git](https://git.devteamzero.is-a.dev/eu888/MegaOS.git)
+   ```
 
 2. Enter the project directory:
 
@@ -89,10 +93,10 @@
      docker run --rm -it -v "$(pwd):/env" myos-buildenv
      ```
 
-   - **Windows:**
+   - **Windows (PowerShell):**
 
-     ```bash
-     docker run --rm -it -v "$(pwd):/MegaOS" -w /MegaOS myos-buildenv
+     ```powershell
+     docker run --rm -it -v "${PWD}:/env" myos-buildenv
      ```
 
 6. Build the image inside the container:
@@ -118,6 +122,11 @@ After compilation, locate `kernel.iso` under `dist/x86_64/`.
    ```bash
    make run
    ```
+
+## Mirrors
+
+- GitHub: `https://github.com/eu888/MegaOS.git`
+- Gitea: `https://git.devteamzero.is-a.dev/eu888/MegaOS.git`
 
 ## Development, Contributing & Governance
 

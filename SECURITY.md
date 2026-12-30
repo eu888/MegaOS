@@ -2,44 +2,41 @@
 
 ## Supported Versions
 
-For now it is in beta:
+Security fixes are backported on a best-effort basis to the active release series and current release candidates. Older `0.6.x` / `0.7.x` branches and `< 0.4.0` releases are no longer supported.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 0.8.0   | :white_check_mark: |
-| 0.7.1   | :white_check_mark: |
-| 0.7.0   | :white_check_mark: |
-| 0.6.1   | :white_check_mark: |
-| 0.6.0   | :white_check_mark: |
-| < 0.4.0 | :x:                |
+| Version   | Supported          |
+| --------- | ------------------ |
+| 0.8.x     | :white_check_mark: |
+| 0.8.1-rc* | :white_check_mark: |
+| 0.7.x     | :x:                |
+| 0.6.x     | :x:                |
+| < 0.4.0   | :x:                |
 
 ## Reporting a Vulnerability
 
-We take security issues seriously and appreciate your efforts to responsibly disclose vulnerabilities. If you discover a security vulnerability in this project, please follow the steps below:
+Please do not open public GitHub or Gitea issues for suspected security vulnerabilities (such as Ring 3 privilege escalation, memory corruption, or boot/loader flaws).
 
-### **1. Contact Us:**
+### 1. Contact
 
-- **Email:** [andrianbaciu146@gmail.com](mailto:andrianbaciu146@gmail.com)
-- Please include the following details in your report:
-  - A description of the vulnerability.
-  - Steps to reproduce the issue.
-  - Any potential impact or exploit scenarios.
-  
-### **2. Response Time:**
+- **Maintainer Email:** [albu.victor.m@gmail.com](mailto:albu.victor.m@gmail.com)
+- Include:
+  - Affected commit SHA, branch, or tag (`v0.8.1-rc1`, etc.) and target architecture (`x86_64`).
+  - Description of the vulnerability and root cause if known.
+  - Minimal reproduction steps (including VirtualBox/QEMU flags or serial logs).
+  - Potential impact, privilege boundary, or exploitability notes.
 
-- We aim to acknowledge receipt of your report within **48 hours**.
--You can expect a status update or request for additional information within 5 business days.
+### 2. Response Time
 
-### **3. Resolution Process:**
+- Receipt acknowledgment: within **48 hours**.
+- Initial triage / status update or follow-up questions: within **5 business days**.
 
-- If the vulnerability is confirmed, we will work on a fix and release a patch as soon as possible.
-- You will be credited for your discovery in the release notes unless you prefer to remain anonymous.
+### 3. Resolution & Disclosure
 
-### **4. Non-Disclosure:**
+- Confirmed issues are patched on the active stabilization branch and included in the next `-rc` or point release (with `Fixes:` trailers where applicable).
+- Credit is given in the release notes unless you request anonymity.
+- Please observe coordinated disclosure and hold public details until a fix or mitigation is published.
 
-- We kindly request that you do not publicly disclose the vulnerability until we have had a chance to investigate and release a fix.
+## Additional Notes
 
-## **Additional Notes**
-
-- For general questions or issues unrelated to security, please use the [issue tracker](https://github.com/eu888/MegaOS/issues).
-  - This project is licensed under the BSD 3-Clause License, and contributions are welcome. See the [CONTRIBUTING.md](CONTRIBUTING.md) file for more details.
+- For non-security bugs, build issues, or feature requests, use the [issue tracker](https://github.com/eu888/MegaOS/issues).
+- Licensing and contribution rules (including DCO `Signed-off-by` requirements) live in [CONTRIBUTING.md](CONTRIBUTING.md), [DCO](DCO), [MAINTAINERS](MAINTAINERS), and [LICENSE](LICENSE).
