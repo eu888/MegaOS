@@ -1,13 +1,22 @@
-# CODE OF CONDUCT
+# Code of Conduct
 
-We expect all contributors and users of this project to adhere to the following code of conduct:
+## Scope
 
-1. Be respectful and inclusive towards others.
-2. Avoid offensive or discriminatory language and behavior.
-3. Foster a welcoming and supportive community.
-4. Encourage constructive and helpful discussions.
-5. Respect the opinions and ideas of others.
-6. Be open to feedback and willing to learn from others.
-7. Report any violations of this code of conduct to the project maintainers.
+This Code of Conduct applies to all contributors, maintainers, and participants across MegaOS spaces, including code reviews, pull requests, issues, release discussions, and community chat channels.
 
-By participating in this project, you agree to abide by this code of conduct.
+## Expected Behavior
+
+- Be respectful, constructive, and technical in discussions and reviews.
+- Critique patches, designs, and benchmarks—not people.
+- Welcome newcomers and share context when rejecting or requesting changes to a patch.
+- Accept feedback in good faith and keep DCO/governance discussions grounded in facts.
+
+## Unacceptable Behavior
+
+- Harassment, slurs, hate speech, threats, or targeted intimidation.
+- Doxxing, publishing private info, or bad-faith brigading.
+- Repeated disruption, trolling, or refusal to follow maintainer moderation decisions.
+
+## Reporting and Enforcement
+
+Report violations privately to the project maintainer at **albu.victor.m@gmail.com** (see [MAINTAINERS](MAINTAINERS) for subsystem contacts). Reports are reviewed in confidence, and maintainers may respond with a private warning, temporary restriction, thread lock, or permanent removal depending on severity and repeat behavior.

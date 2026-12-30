@@ -40,6 +40,10 @@ void IRQ_clear_mask(uint8_t IRQline);
 void interrupt_setup();
 char scancode_to_ascii(uint8_t scancode);
 void exception_handler(uint8_t vector, uint64_t error_code);
+uint64_t syscall_dispatch(uint64_t number, uint64_t arg1, uint64_t arg2, uint64_t arg3);
+uint64_t syscall_write(const char *data, uint64_t size);
+uint64_t syscall_exit(void);
+uint64_t syscall_yield(void);
 
 /** @brief An array of strings describing each type of exception. */
 static const char* exception_names[] = {

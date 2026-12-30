@@ -1,29 +1,27 @@
-# Pull Request Template
-
 ## Description
 
-Please include a summary of the changes and the related issue(s). Explain the motivation and context for these changes. List any dependencies that are required for this change.
+<!-- Summarize what changed, why it is needed, and which kernel subsystem(s) in MAINTAINERS are affected. -->
 
-Fixes # (issue)
+Fixes #
+<!-- If fixing a regression during an -rc stabilization freeze, also include the Git trailer in your commit(s):
+     Fixes: <12-char-sha> ("<original commit subject>") -->
 
 ## Type of Change
 
-Please delete options that are not relevant:
+- [ ] Bug / regression fix (`-rc` freeze eligible)
+- [ ] New feature / subsystem work (`for-next` / merge window only)
+- [ ] Breaking ABI / boot-protocol change
+- [ ] Build, CI, or toolchain update
+- [ ] Documentation / governance update
 
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Documentation update
-- [ ] Other (please specify):
+## Kernel & Governance Checklist
 
-## Checklist
+- [ ] Every commit includes a valid `Signed-off-by: Name <email>` trailer per [DCO](DCO) and [CONTRIBUTING.md](CONTRIBUTING.md).
+- [ ] Every commit builds cleanly on its own (no broken intermediate commits that break `git bisect`).
+- [ ] New `.c`, `.h`, and `.S`/`.asm` files include the `SPDX-License-Identifier: BSD-3-Clause` header.
+- [ ] Tested in VirtualBox (and/or QEMU) with clean Multiboot boot and no triple faults.
+- [ ] Relevant documentation (`README.md`, `MAINTAINERS`, or inline comments) updated if behavior or subsystem ownership changed.
 
-- [ ] I have read the [CONTRIBUTING.md](CONTRIBUTING.md) file.
-- [ ] I have added tests that prove my fix is effective or that my feature works.
-- [ ] I have added necessary documentation (if applicable).
-- [ ] I have ensured that my code follows the project's coding style.
-- [ ] I have tested the changes locally.
+## Boot / Serial Output (if applicable)
 
-## Screenshots (if applicable)
-
-If your changes include UI updates, please add screenshots to help reviewers understand the changes.
+<!-- Paste relevant serial console logs, register dumps, or QEMU/VirtualBox verification output if helpful. -->
