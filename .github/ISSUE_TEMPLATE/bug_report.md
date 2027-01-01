@@ -1,38 +1,44 @@
 ---
-name: Bug report
-about: Create a report to help us improve
-title: ''
-labels: ''
+name: Kernel Bug Report
+about: Report a crash, triple fault, driver issue, or regression in MegaOS
+title: '[BUG] <subsystem>: <concise description>'
+labels: 'bug'
 assignees: ''
-
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+### Summary
+A clear and concise description of the fault or unexpected behavior.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+### MegaOS Build & Version
+- **Tag / Release:** (e.g. `v0.8.1-rc2`, `v0.8.1`, or `main`)
+- **Commit Hash (`git rev-parse --short HEAD`):** 
+- **Compiler / Assembler & Host OS:** (e.g. `gcc` / `nasm` version on Pop!_OS / Linux)
+- **Is this a regression from an earlier tag?** [ ] Yes (last working tag/commit: `...`)  [ ] No
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+### Subsystem Affected
+- [ ] Bootloader / GRUB Multiboot / A20
+- [ ] Memory Management (PMM / VMM / Paging)
+- [ ] Interrupts / IDT / GDT / Syscalls
+- [ ] Ring 3 User Mode / Scheduler
+- [ ] Drivers (RTC / Serial / Keyboard / Storage / VGA)
+- [ ] Build System / ISO Generation
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+### Steps to Reproduce
+1. Build configuration / flags used: `...`
+2. Boot command or VM configuration: `...`
+3. Trigger action inside MegaOS: `...`
+4. Observe fault / behavior
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+### Expected vs. Actual Behavior
+- **Expected:** What the kernel or user-space process should do.
+- **Actual:** What actually happened (e.g. page fault, general protection fault, triple fault/reboot loop, hang, wrong syscall return value).
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
+### Environment
+- **Target / Hypervisor:** [ ] VirtualBox  [ ] QEMU  [ ] Real Hardware
+- **Version / Specs:** (e.g. VirtualBox 7.x, allocated RAM, CPU features, EFI vs. Legacy BIOS)
 
-**Additional context**
-Add any other context about the problem here.
+### Serial / VGA Output & Register Dump
+Paste serial console output (`COM1`), panic messages, or register/stack dump here:
+```text
+(Paste logs, CR2/EIP/RIP, error codes, or QEMU/VBox debug output here)
+```
